@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jose Arellano | Senior Product Designer</title>
+  <meta name="description" content="Jose Arellano is a Senior Product Designer who has spent six years designing website experiences at H&R Block, leading UX initiatives across research, strategy, and development.">
+  <meta name="theme-color" content="#1a0902">
+  <meta property="og:title" content="Jose Arellano | Senior Product Designer">
+  <meta property="og:description" content="Portfolio and case studies from a Senior Product Designer.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Shared gradients and blurs used by the star shapes on the page -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffc58a"/>
+        <stop offset=".5" stop-color="#ff7a1f"/>
+        <stop offset="1" stop-color="#ff4d0a"/>
+      </radialGradient>
+      <filter id="starBlur" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="4.5"/>
+      </filter>
+      <filter id="starBlurSoft" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="2.6"/>
+      </filter>
+      <filter id="starBlurWide" x="-120%" y="-120%" width="340%" height="340%">
+        <feGaussianBlur stdDeviation="7"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header">
+    <nav class="nav glass" data-glass data-open="false" aria-label="Primary">
+      <div class="nav__links">
+        <div class="nav__links-inner" id="nav-links">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#fun" class="nav__desktop-only">Fun</a>
+        </div>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="nav__icon nav__icon--menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>
+        <svg class="nav__icon nav__icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="page" id="page">
+    <main id="top">
+
+      <!-- ============ HERO ============ -->
+      <section class="hero" aria-label="Introduction">
+        <div class="orb hero__orb" id="hero-orb" aria-hidden="true">
+          <canvas></canvas>
+          <span class="orb__grain"></span>
+        </div>
+
+        <div class="container hero__inner">
+          <p class="intro">
+            <!-- Your photo: save it as assets/images/avatar.jpg (square works best). Until then a soft placeholder shows. -->
+            <span class="avatar" aria-hidden="true"><img src="assets/images/avatar.jpg" alt="" width="45" height="45" onerror="this.remove()"></span>
+            <span class="intro__name">Jose Arellano</span>
+            <svg class="intro__star" viewBox="-50 -50 100 100" aria-hidden="true">
+              <path fill="url(#starGrad)" filter="url(#starBlurWide)" opacity=".85" d="M0 -30Q8.4 -8.4 30 0Q8.4 8.4 0 30Q-8.4 8.4 -30 0Q-8.4 -8.4 0 -30Z" transform="scale(1.45)"/>
+              <path fill="url(#starGrad)" filter="url(#starBlurSoft)" d="M0 -30Q8.4 -8.4 30 0Q8.4 8.4 0 30Q-8.4 8.4 -30 0Q-8.4 -8.4 0 -30Z" transform="scale(1.45)"/>
+            </svg>
+            <span class="intro__role">Senior Product Designer</span>
+          </p>
+
+          <h1 class="hero__lead">Over the past 6 years I’ve designed website experiences at H&amp;R Block, helping lead UX initiatives and supporting with user research, strategy, and development.</h1>
+
+          <p class="hero__now glass">Currently, I work on Spruce, a native mobile banking app built by H&amp;R Block, where I help everyday clients manage their money and plan towards financial freedom.</p>
+        </div>
+      </section>
+
+      <!-- ============ MY WORK ============ -->
+      <section class="section work" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" id="work-title">My work</h2>
+            <div class="controls" aria-label="Browse projects">
+              <button class="icon-btn icon-btn--wide glass" data-glass type="button" data-work-prev aria-label="Previous project">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              </button>
+              <button class="icon-btn icon-btn--wide glass" data-glass type="button" data-work-next aria-label="Next project">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="dots" role="group" aria-label="Project position">
+            <button class="dot is-active" type="button" aria-label="Go to project 1"></button>
+            <button class="dot" type="button" aria-label="Go to project 2"></button>
+            <button class="dot" type="button" aria-label="Go to project 3"></button>
+          </div>
+        </div>
+
+        <div class="container container--bleed">
+          <ul class="work__list" id="work-list">
+
+            <li class="work-card" data-case="navigation">
+              <!-- To add the cover image, put the file in assets/images and replace this
+                   empty block's contents with: <img src="assets/images/navigation-cover.jpg" alt="Short description"> -->
+              <div class="work-card__media"></div>
+              <article class="work-card__body glass" data-glass>
+                <div class="work-card__head">
+                  <h3>H&amp;R Block website navigation</h3>
+                  <button class="icon-btn glass" data-glass type="button" aria-haspopup="dialog" aria-label="Open case study: H&amp;R Block website navigation"><span class="pm" aria-hidden="true"></span></button>
+                </div>
+                <p data-summary>Rethinking the H&amp;R Block website’s information architecture and user experience, leading to increased discoverability of products and services.</p>
+              </article>
+            </li>
+
+            <li class="work-card" data-case="appointment-matching">
+              <div class="work-card__media"></div>
+              <article class="work-card__body glass" data-glass>
+                <div class="work-card__head">
+                  <h3>Office appointment setting with tax pro matching</h3>
+                  <button class="icon-btn glass" data-glass type="button" aria-haspopup="dialog" aria-label="Open case study: Office appointment setting with tax pro matching"><span class="pm" aria-hidden="true"></span></button>
+                </div>
+                <p data-summary>Increasing client satisfaction scores through an improved appointment scheduling flow that allows more clients to match with a tax professional fit to handle their situation.</p>
+              </article>
+            </li>
+
+            <li class="work-card" data-case="refund-estimator">
+              <div class="work-card__media"></div>
+              <article class="work-card__body glass" data-glass>
+                <div class="work-card__head">
+                  <h3>Tax refund estimator</h3>
+                  <button class="icon-btn glass" data-glass type="button" aria-haspopup="dialog" aria-label="Open case study: Tax refund estimator"><span class="pm" aria-hidden="true"></span></button>
+                </div>
+                <p data-summary>A redesign of H&amp;R Block’s federal refund estimator tool for increased website conversion.</p>
+              </article>
+            </li>
+
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ MY SKILLS ============ -->
+      <section class="section skills" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <h2 class="section__title" id="skills-title">My skills</h2>
+
+          <div class="skills__stage">
+            <div class="orb skills__orb" id="skills-orb" aria-hidden="true">
+              <canvas></canvas>
+              <span class="orb__grain"></span>
+            </div>
+
+            <ul class="skills__list">
+              <!-- Edit the one-line descriptions below. Only User Research came from your design;
+                   the others are starter text. -->
+              <li class="skill is-open" data-skill="research">
+                <h3 class="skill__heading">
+                  <button class="skill__btn glass" data-glass type="button" aria-expanded="true" aria-controls="skill-research">
+                    <span>User Research</span><span class="skill__icon"><span class="pm" aria-hidden="true"></span></span>
+                  </button>
+                </h3>
+                <div class="skill__panel" id="skill-research" role="region">
+                  <div><p class="skill__desc glass">Interviews and usability testing to understand what people need and where they get stuck.</p></div>
+                </div>
+              </li>
+
+              <li class="skill" data-skill="html-css">
+                <h3 class="skill__heading">
+                  <button class="skill__btn glass" data-glass type="button" aria-expanded="false" aria-controls="skill-html-css">
+                    <span>HTML/CSS</span><span class="skill__icon"><span class="pm" aria-hidden="true"></span></span>
+                  </button>
+                </h3>
+                <div class="skill__panel" id="skill-html-css" role="region">
+                  <div><p class="skill__desc glass">Building responsive, accessible components and pages, and working closely with developers on delivery.</p></div>
+                </div>
+              </li>
+
+              <li class="skill" data-skill="figma">
+                <h3 class="skill__heading">
+                  <button class="skill__btn glass" data-glass type="button" aria-expanded="false" aria-controls="skill-figma">
+                    <span>Figma</span><span class="skill__icon"><span class="pm" aria-hidden="true"></span></span>
+                  </button>
+                </h3>
+                <div class="skill__panel" id="skill-figma" role="region">
+                  <div><p class="skill__desc glass">Design systems, components, and prototypes that hand off cleanly to development.</p></div>
+                </div>
+              </li>
+
+              <li class="skill" data-skill="illustrator">
+                <h3 class="skill__heading">
+                  <button class="skill__btn glass" data-glass type="button" aria-expanded="false" aria-controls="skill-illustrator">
+                    <span>Adobe Illustrator</span><span class="skill__icon"><span class="pm" aria-hidden="true"></span></span>
+                  </button>
+                </h3>
+                <div class="skill__panel" id="skill-illustrator" role="region">
+                  <div><p class="skill__desc glass">Vector illustration, icons, and brand assets.</p></div>
+                </div>
+              </li>
+
+              <li class="skill" data-skill="photoshop">
+                <h3 class="skill__heading">
+                  <button class="skill__btn glass" data-glass type="button" aria-expanded="false" aria-controls="skill-photoshop">
+                    <span>Adobe Photoshop</span><span class="skill__icon"><span class="pm" aria-hidden="true"></span></span>
+                  </button>
+                </h3>
+                <div class="skill__panel" id="skill-photoshop" role="region">
+                  <div><p class="skill__desc glass">Image editing, compositing, and visual polish.</p></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT / FUN (placeholders so the nav links have somewhere to go) ============ -->
+      <section class="section section--stub" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <h2 class="section__title" id="about-title">About</h2>
+          <!-- TODO: replace with your About content -->
+          <p>Coming soon.</p>
+        </div>
+      </section>
+
+      <section class="section section--stub" id="fun" aria-labelledby="fun-title">
+        <div class="container">
+          <h2 class="section__title" id="fun-title">Fun</h2>
+          <!-- TODO: replace with your Fun content, or delete this section and the "Fun" link in the header -->
+          <p>Coming soon.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <a class="logo logo--static" href="#top" aria-label="Back to top">
+          <svg viewBox="-50 -50 100 100" aria-hidden="true">
+            <path fill="url(#starGrad)" filter="url(#starBlur)" opacity=".95" d="M0 -30Q8.4 -8.4 30 0Q8.4 8.4 0 30Q-8.4 8.4 -30 0Q-8.4 -8.4 0 -30Z"/>
+            <path fill="url(#starGrad)" d="M0 -30Q8.4 -8.4 30 0Q8.4 8.4 0 30Q-8.4 8.4 -30 0Q-8.4 -8.4 0 -30Z"/>
+          </svg>
+        </a>
+        <a class="footer__link" href="https://www.linkedin.com/in/jose-arellano-166a31173/" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============ CASE STUDY MODAL (Apple-style sheet) ============ -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__sheet" role="dialog" aria-modal="true" aria-labelledby="cs-title" tabindex="-1">
+      <div class="modal__grab" id="modal-grab">
+        <span class="modal__handle" aria-hidden="true"></span>
+        <button class="exit glass" data-glass data-close type="button">
+          Exit
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+        </button>
+      </div>
+      <div class="modal__scroll" id="modal-scroll"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CASE STUDY TEMPLATES
+       Each <template> below is one case study. The id must be "case-" + the
+       data-case value on its card above (e.g. data-case="navigation" ->
+       id="case-navigation"). Cards without a template show "case-coming-soon".
+       To add a case study: copy the whole "case-navigation" template, change the
+       id, and edit the text. Mix and match the building blocks (see README).
+       ===================================================================== -->
+
+  <template id="case-navigation">
+    <article class="cs">
+
+      <header class="cs-hero">
+        <div class="cs-hero__top">
+          <h1 class="cs-title" id="cs-title">H&amp;R Block website navigation</h1>
+          <p class="cs-callout">Rethinking how clients find their way through hrblock.com, and how quickly they start their journey.</p>
+        </div>
+        <dl class="cs-meta">
+          <div><dt>Role:</dt><dd>UX Designer</dd></div>
+          <div><dt>Teams:</dt><dd>Development, Adobe Experience Manager (AEM) authors, Research</dd></div>
+          <div><dt>Platform:</dt><dd>Web (AEM)</dd></div>
+        </dl>
+      </header>
+
+      <section class="cs-results glass" aria-labelledby="cs-results-title">
+        <h2 id="cs-results-title">Results at a glance</h2>
+        <ul class="cs-stats">
+          <li><span class="cs-stat">+10%</span><span class="cs-stat-label">navigation engagement</span></li>
+          <li><span class="cs-stat">+52%</span><span class="cs-stat-label">small business service clicks</span></li>
+          <li><span class="cs-stat cs-stat--text">Neutral impact</span><span class="cs-stat-label">on website conversion</span></li>
+        </ul>
+      </section>
+
+      <section class="cs-panel cs-panel--cream">
+        <div class="cs-split">
+          <h2>A menu that hadn’t kept up</h2>
+          <p>H&amp;R Block used to be “the tax company.” Over time the business has become much more, offering tax prep, small business help, and financial products. As the business quickly evolved to a more robust portfolio of financial offerings, the website outgrew the existing system and needed a navigation that evolved with it.</p>
+        </div>
+        <figure class="cs-figure">
+          <!-- Replace the empty block's contents with: <img src="assets/images/nav-before.jpg" alt="The previous H&R Block navigation"> -->
+          <div class="ph" style="--ar:815/330"></div>
+        </figure>
+      </section>
+
+      <section class="cs-section cs-glow cs-glow--left">
+        <div class="cs-split cs-split--dark">
+          <h2>Redrawing the map</h2>
+          <p>I started where the problem lived: the information architecture. Round after round, I reshaped how the offerings were grouped until the structure matched both how the business and our clients think.</p>
+        </div>
+        <div class="cs-panel cs-panel--cream cs-panel--flush">
+          <figure class="cs-figure cs-figure--full">
+            <!-- Information architecture diagram -->
+            <div class="ph" style="--ar:1040/520"></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cs-section cs-glow cs-glow--right">
+        <h2>Test with real clients</h2>
+        <p class="cs-lede">Then I put it in front of real H&amp;R Block clients. Could someone find an office? Compare prices? Would a small business owner see a path that was clearly meant for them? Participants told us which categories pointed them in the right direction and what was missing.</p>
+        <div class="cs-test">
+          <figure class="cs-frame">
+            <!-- Prototype screens used in testing -->
+            <div class="ph ph--gray" style="--ar:380/208"></div>
+          </figure>
+          <aside class="cs-standards glass">
+            <h3>Our standards</h3>
+            <ul>
+              <li>Content feels easy to find</li>
+              <li>Increase in navigation interactions</li>
+              <li>No harm to website conversion</li>
+              <li>Flexible for use on <a href="https://www.blockadvisors.com" target="_blank" rel="noopener noreferrer">blockadvisors.com</a> and <a href="https://www.sprucemoney.com" target="_blank" rel="noopener noreferrer">sprucemoney.com</a> <em>(H&amp;R Block’s additional consumer-facing sites)</em>.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>The outcome</h2>
+        <p class="cs-lede cs-lede--wide">The tested concept grew into a higher-fidelity design and went live on hrblock.com. The standout was increased navigation interactions, increased visibility of small business services, and a set of bold action cards that put the most common first steps right in the navigation. The new design led to an increase of 10% in navigation engagement, a 52% increase in clicks on small business service content, and no harm to website conversion.</p>
+        <div class="cs-gallery">
+          <div class="cs-gallery__controls">
+            <button class="icon-btn icon-btn--wide glass" data-glass type="button" data-gal-prev aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button class="icon-btn icon-btn--wide glass" data-glass type="button" data-gal-next aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="cs-gallery__track" tabindex="0" aria-label="Final design screens">
+            <figure class="cs-gallery__slide"><div class="ph ph--dark" style="--ar:825/400"></div></figure>
+            <figure class="cs-gallery__slide"><div class="ph ph--dark" style="--ar:825/400"></div></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-panel cs-panel--brown glass">
+        <h2>Built to keep growing</h2>
+        <p>A navigation that works on launch day only matters if it stays that way. I worked with developers and AEM authors to make it authorable in the CMS instead of hard-coded, and we set patterns so new products can slot in without a redesign. The next offering H&amp;R Block launches has a place waiting for it.</p>
+      </section>
+
+      <div class="cs-foot">
+        <button class="btn glass" data-glass type="button" data-next>Next project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </article>
+  </template>
+
+  <!-- Shown for any card that doesn't have its own template yet -->
+  <template id="case-coming-soon">
+    <article class="cs">
+      <header class="cs-hero">
+        <div class="cs-hero__top">
+          <h1 class="cs-title" id="cs-title" data-cs-title>Case study</h1>
+          <p class="cs-callout" data-cs-summary></p>
+        </div>
+      </header>
+      <section class="cs-panel cs-panel--brown glass">
+        <h2>Coming soon</h2>
+        <p>This case study is still being written. Check back soon.</p>
+      </section>
+      <div class="cs-foot">
+        <button class="btn glass" data-glass type="button" data-next>Next project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </article>
+  </template>
+
+</body>
+</html>
