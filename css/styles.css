@@ -167,6 +167,9 @@ button.glass:active { transform: scale(.97); }
   border-radius: 14px;
   transition: border-radius .5s var(--ease);
 }
+.nav__logo { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; transition: background-color .3s ease; }
+.nav__logo svg { width: 20px; height: 20px; overflow: visible; }
+.nav__logo:hover { background: rgba(255, 255, 255, .09); }
 .nav__links { display: grid; grid-template-columns: 0fr; transition: grid-template-columns .55s var(--ease); }
 .nav__links-inner { display: flex; align-items: center; min-width: 0; overflow: hidden; white-space: nowrap; }
 .nav__links a {

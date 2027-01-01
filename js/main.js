@@ -49,7 +49,7 @@
   }
 
   class Orb {
-    constructor(el, preset, { size = 320, speed = 1, colorShift = 1 } = {}) {
+    constructor(el, preset, { size = 320, speed = 1, colorShift = 1, energy = 1, leanGain = .05 } = {}) {
       this.el = el;
       this.canvas = $('canvas', el);
       this.ctx = this.canvas.getContext('2d');
@@ -59,6 +59,8 @@
       this.target = clonePreset(preset);
       this.speed = speed;
       this.colorShift = colorShift;
+      this.energy = energy;     // 1 = calm; higher = bigger breathing, wandering and blob motion
+      this.leanGain = leanGain; // how far the blobs chase the mouse (fraction of the canvas)
       this.seed = Math.random() * 100;
       this.visible = true;
       this.lean = { x: 0, y: 0 };
@@ -105,31 +107,38 @@
       ctx.rotate(p.rot + Math.sin(t * .00018 * speed + seed) * .06);
       ctx.scale(p.sx, p.sy);
 
-      const breathe = 1 + .018 * Math.sin(t * .0007 * speed + seed);
+      const E = this.energy;
+      // two overlapping "breaths" so the pulse never feels like a metronome
+      const breathe = 1 + .018 * E * Math.sin(t * .0011 * speed + seed) + .012 * E * Math.sin(t * .0018 * speed + seed * 2.3);
       const R = S * .44 * breathe;
-      this.body(0, 0, R, main, hi, deep, 1);
+      const lx = this.lean.x, ly = this.lean.y, LG = this.leanGain;
+      this.body(lx * S * LG * .45, ly * S * LG * .45, R, main, hi, deep, 1);
 
       // wandering secondary bulge so the edge keeps changing shape
-      const bx = Math.cos(t * .00037 * speed + seed) * S * .05;
-      const by = Math.sin(t * .00029 * speed + seed * 2) * S * .05;
-      this.body(bx, by, R * .84, main, hi, deep, .55);
+      const bx = Math.cos(t * .00037 * speed + seed) * S * .05 * E + lx * S * LG * .8;
+      const by = Math.sin(t * .00029 * speed + seed * 2) * S * .05 * E + ly * S * LG * .8;
+      this.body(bx, by, R * (.84 + .05 * (E - 1) * Math.sin(t * .0014 * speed + seed)), main, hi, deep, .55);
 
       // the preset's lobe (skills use this to change shape)
       if (p.la > .01) this.body(p.lx * S, p.ly * S, p.lr * S * 1.5, main, hi, deep, p.la);
 
-      // drifting blobs inside the disc
+      // drifting blobs inside the disc. Each one follows the mouse by a different
+      // amount (g) and swells and fades on its own beat, which gives the parallax / lava feel.
       const blobs = [
-        { a: .13, b: .10, w: .00041, ph: 0,   r: .20, c: hi,   al: .7 },
-        { a: .10, b: .14, w: .00033, ph: 2.1, r: .17, c: deep, al: .62},
-        { a: .15, b: .09, w: .00047, ph: 4.0, r: .15, c: hi,   al: .6 },
-        { a: .08, b: .12, w: .00029, ph: 5.2, r: .22, c: deep, al: .55 },
+        { a: .13, b: .10, w: .00041, ph: 0,   r: .20, c: hi,   al: .7,  g: 1.0 },
+        { a: .10, b: .14, w: .00033, ph: 2.1, r: .17, c: deep, al: .62, g: 1.5 },
+        { a: .15, b: .09, w: .00047, ph: 4.0, r: .15, c: hi,   al: .6,  g: .6 },
+        { a: .08, b: .12, w: .00029, ph: 5.2, r: .22, c: deep, al: .55, g: 1.2 },
       ];
+      const orbit = 1 + (E - 1) * .32;
       for (const b of blobs) {
-        const x = S * b.a * Math.cos(t * b.w * speed + b.ph + seed) + this.lean.x * S * .05;
-        const y = S * b.b * Math.sin(t * b.w * 1.3 * speed + b.ph * 1.4 + seed) + this.lean.y * S * .05;
-        const r = b.r * S;
+        const x = S * b.a * orbit * Math.cos(t * b.w * speed + b.ph + seed) + lx * S * LG * b.g;
+        const y = S * b.b * orbit * Math.sin(t * b.w * 1.3 * speed + b.ph * 1.4 + seed) + ly * S * LG * b.g;
+        const swell = 1 + .16 * (E - 1) * Math.sin(t * b.w * 2.6 * speed + b.ph * 3 + seed);
+        const r = b.r * S * swell;
+        const al = Math.min(1, b.al * (1 + .22 * (E - 1) * Math.sin(t * b.w * 2.1 * speed + b.ph + seed * 1.3)));
         const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0, `rgba(${rgb(b.c)},${b.al})`);
+        g.addColorStop(0, `rgba(${rgb(b.c)},${al})`);
         g.addColorStop(1, `rgba(${rgb(b.c)},0)`);
         ctx.fillStyle = g;
         ctx.fillRect(x - r, y - r, r * 2, r * 2);
@@ -140,7 +149,7 @@
 
   const heroEl = $('#hero-orb');
   const skillsEl = $('#skills-orb');
-  const heroOrb = heroEl && new Orb(heroEl, PRESETS.hero, { size: 340, speed: 1, colorShift: 2.1 });
+  const heroOrb = heroEl && new Orb(heroEl, PRESETS.hero, { size: 340, speed: 1.3, colorShift: 2.6, energy: 2.4, leanGain: .085 });
   const skillsOrb = skillsEl && new Orb(skillsEl, PRESETS.research, { size: 300, speed: .9, colorShift: 1 });
   const orbs = [heroOrb, skillsOrb].filter(Boolean);
   orbs.forEach((o) => o.draw(0));
@@ -159,8 +168,8 @@
     if (!heroEl) return;
     const y = sm.scroll;
     const stretch = clamp(y / 700, 0, 1);
-    const tx = y * .62 + sm.px * 36;
-    const ty = -y * .1 + sm.py * 28;
+    const tx = y * .62 + sm.px * 90;
+    const ty = -y * .1 + sm.py * 70;
     const fade = 1 - clamp(y / (window.innerHeight * 1.5), 0, 1) * .55;
     heroEl.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${(1 + stretch * .55).toFixed(3)},${(1 - stretch * .22).toFixed(3)})`;
     heroEl.style.opacity = fade.toFixed(3);
@@ -181,8 +190,8 @@
     const dt = Math.min(.05, (now - last) / 1000);
     last = now;
     sm.scroll += (window.scrollY - sm.scroll) * (1 - Math.exp(-dt * 8));
-    sm.px += (ptr.x - sm.px) * (1 - Math.exp(-dt * 3));
-    sm.py += (ptr.y - sm.py) * (1 - Math.exp(-dt * 3));
+    sm.px += (ptr.x - sm.px) * (1 - Math.exp(-dt * 4.5));
+    sm.py += (ptr.y - sm.py) * (1 - Math.exp(-dt * 4.5));
 
     for (const o of orbs) {
       if (!o.visible) continue;
